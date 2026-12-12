@@ -1,3 +1,27 @@
+# Minimum largest entry magnitude of real orthogonal matrices of order seven
+
+## Original statement
+
+For a positive integer $n$, let $O(n)$ be the set of real $n\times n$ orthogonal matrices. Set
+$$
+u(n)=\min_{M\in O(n)}\ \max_{1\le i,j\le n}|M_{ij}|.
+$$
+
+Is
+$$
+u(7)=\frac{1}{7}+\frac{3\sqrt{2}}{14}\,?
+$$
+
+## Source or original work
+
+Jakob Steininger and Sergey Yurkevich, The Nieuwland number of the Octahedron, first preprint version, 2026. Section Three, the final discussion item on page seven, continued in the opening paragraph on page eight.
+
+## Definitions and assumptions
+
+The matrices in $O(7)$ satisfy $MM^{\mathsf T}=I_7$ and include both determinant signs. The inner maximum ranges over every row and column index.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)

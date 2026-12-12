@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001030-BC9E-MinimumLargestEntryOfOrderSevenOrthogonalMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $O(n)$ be the set of real $n\\times n$ orthogonal matrices. Set\n$$\nu(n)=\\min_{M\\in O(n)}\\ \\max_{1\\le i,j\\le n}|M_{ij}|.\n$$\n\nIs\n$$\nu(7)=\\frac{1}{7}+\\frac{3\\sqrt{2}}{14}\\,?\n$$",
+          "title": "Minimum largest entry magnitude of real orthogonal matrices of order seven",
+          "value": "The exact minimum gives a sharp lower bound on the largest entry magnitude over all real orthogonal matrices of order seven."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，设 $O(n)$ 为全体 $n\\times n$ 实正交矩阵的集合。定义\n$$\nu(n)=\\min_{M\\in O(n)}\\ \\max_{1\\le i,j\\le n}|M_{ij}|.\n$$\n\n是否有\n$$\nu(7)=\\frac{1}{7}+\\frac{3\\sqrt{2}}{14}\\,?\n$$",
+          "title": "七阶实正交矩阵的最大元素绝对值的最小值",
+          "value": "确定这个最小值，就得到七阶实正交矩阵最大元素绝对值的可达下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "Section Three, the final discussion item on page seven, continued in the opening paragraph on page eight.",
+        "path": "README.md",
+        "prior_credit": "Jakob Steininger and Sergey Yurkevich propose the order seven value in the first version of their preprint.",
+        "revision": "d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
+        "sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f"
+      },
+      "state": "preparing",
+      "target_digest": "ac191c0593613c80e3d0821a4fa34188ff07f6acd826ad60173be64860969830"
+    }
+  }
 }

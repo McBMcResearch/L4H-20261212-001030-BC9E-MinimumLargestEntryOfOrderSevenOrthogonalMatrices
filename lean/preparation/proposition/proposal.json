@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $O(n)$ be the set of real $n\\times n$ orthogonal matrices.",
+      "id": "real-orthogonal-matrix-domain",
+      "lean_fragment": "∃ M : Matrix (Fin 7) (Fin 7) ℝ,\n      M * M.transpose = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrices in $O(7)$ satisfy $MM^{\\mathsf T}=I_7$ and include both determinant signs. The inner maximum ranges over every row and column index.",
+      "id": "orthogonality-and-all-entry-indices",
+      "lean_fragment": "M * M.transpose = 1 ∧\n      (∀ i j : Fin 7, |M i j| ≤ r) ∧\n      (∃ i j : Fin 7, |M i j| = r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nu(n)=\\min_{M\\in O(n)}\\ \\max_{1\\le i,j\\le n}|M_{ij}|.\n$$",
+      "id": "least-of-the-entry-maxima",
+      "lean_fragment": "IsLeast\n    {r : ℝ | ∃ M : Matrix (Fin 7) (Fin 7) ℝ,\n      M * M.transpose = 1 ∧\n      (∀ i j : Fin 7, |M i j| ≤ r) ∧\n      (∃ i j : Fin 7, |M i j| = r)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is\n$$\nu(7)=\\frac{1}{7}+\\frac{3\\sqrt{2}}{14}\\,?\n$$",
+      "id": "conjectured-order-seven-value",
+      "lean_fragment": "((1 : ℝ) / 7 + 3 * Real.sqrt 2 / 14)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every real orthogonal matrix of order seven has an entry at least as large in magnitude as the conjectured value, and whether some such matrix attains that bound.",
+      "credit": "Jakob Steininger and Sergey Yurkevich proposed the order seven value in the first preprint version of The Nieuwland number of the Octahedron.",
+      "motivation": "The authors connect the smallest possible largest entry magnitude of a real orthogonal matrix with the existence of Hadamard matrices. The order seven case asks for its exact value.",
+      "statement": "For a positive integer $n$, let $O(n)$ be the set of real $n\\times n$ orthogonal matrices. Set\n$$\nu(n)=\\min_{M\\in O(n)}\\ \\max_{1\\le i,j\\le n}|M_{ij}|.\n$$\n\nIs\n$$\nu(7)=\\frac{1}{7}+\\frac{3\\sqrt{2}}{14}\\,?\n$$",
+      "title": "Minimum largest entry magnitude of real orthogonal matrices of order seven"
+    },
+    "zh": {
+      "contribution": "目标询问所猜测的数值是否为每个七阶实正交矩阵的最大元素绝对值的下界，以及是否有这样的矩阵达到该下界。",
+      "credit": "Jakob Steininger 与 Sergey Yurkevich 在《正八面体的 Nieuwland 数》第一版预印本中提出了七阶猜想。",
+      "motivation": "作者将实正交矩阵最大元素绝对值的最小值与阿达马矩阵的存在性联系起来，并提出了七阶情形的精确取值。",
+      "statement": "对正整数 $n$，设 $O(n)$ 为全体 $n\\times n$ 实正交矩阵的集合。定义\n$$\nu(n)=\\min_{M\\in O(n)}\\ \\max_{1\\le i,j\\le n}|M_{ij}|.\n$$\n\n是否有\n$$\nu(7)=\\frac{1}{7}+\\frac{3\\sqrt{2}}{14}\\,?\n$$",
+      "title": "七阶实正交矩阵的最大元素绝对值的最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001030-BC9E-MinimumLargestEntryOfOrderSevenOrthogonalMatrices",
+  "review_scope": {
+    "boundary_cases": "The entry comparisons are weak at the conjectured minimum. Zero entries and ties are allowed. The row and column index shifts do not omit any entries.",
+    "correspondence": {
+      "conclusion": "The minimum is one seventh plus three times the square root of two divided by fourteen. The least-element conclusion requires a universal lower bound and an attaining matrix.",
+      "correspondence": "For a fixed matrix the finite nonempty entry set has a maximum, so the upper bound and equality at some entry identify that maximum. The least-element predicate gives the exact minimum over the feasible maxima.",
+      "definitions": "The feasible real numbers are the largest absolute entries of real orthogonal matrices of order seven, using a weak bound on all entries and equality at one entry.",
+      "hypotheses": "The source quantifies over the whole real orthogonal group of order seven. The Lean matrix shape and transpose equation impose exactly that domain.",
+      "reviewer": "site-review-dIHVXCCBMQtcM03eY6Kc_3r4UGBTuJpHZgOZ4vxW4R0",
+      "scope": "The two authors separately propose the order seven equality in a sentence that also states an order six equality. The target covers the entire order seven assertion.",
+      "source_statement": "Section Three defines the minimum of the largest absolute entry on page seven. The first sentence on page eight independently proposes its exact value at order seven."
+    },
+    "dependencies": "The target uses Mathlib matrix multiplication, transpose, absolute value, real square root and the least-element predicate. The source meaning follows from finite maxima and the compactness of the orthogonal group.",
+    "domains": "The entries and extrema are real. Fin 7 ranges over seven values for each index. The square matrix equation allows determinant signs of either kind.",
+    "nonvacuity": "The identity is among the matrices considered. Each has a largest entry magnitude, and compactness of the real orthogonal group with continuity of the finite entry maximum ensures the paper’s minimum is attained.",
+    "preparer": "site-publication-d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
+    "reviewer": "site-review-dIHVXCCBMQtcM03eY6Kc_3r4UGBTuJpHZgOZ4vxW4R0",
+    "source_sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f",
+    "target_digest": "ac191c0593613c80e3d0821a4fa34188ff07f6acd826ad60173be64860969830"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "Section Three, the final discussion item on page seven, continued in the opening paragraph on page eight.",
+    "path": "README.md",
+    "prior_credit": "Jakob Steininger and Sergey Yurkevich propose the order seven value in the first version of their preprint.",
+    "revision": "d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
+    "sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f"
+  },
+  "source_digest": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f",
+  "sources": {
+    "README.md": {
+      "sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  IsLeast\n    {r : ℝ | ∃ M : Matrix (Fin 7) (Fin 7) ℝ,\n      M * M.transpose = 1 ∧\n      (∀ i j : Fin 7, |M i j| ≤ r) ∧\n      (∃ i j : Fin 7, |M i j| = r)}\n    ((1 : ℝ) / 7 + 3 * Real.sqrt 2 / 14)\n",
+    "state": "preparing",
+    "target_digest": "ac191c0593613c80e3d0821a4fa34188ff07f6acd826ad60173be64860969830"
+  },
+  "target_id": "proposition"
+}

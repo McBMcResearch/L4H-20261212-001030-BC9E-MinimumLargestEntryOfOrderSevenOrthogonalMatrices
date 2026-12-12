@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indexing sets have exactly seven elements, including zero in Lean and including seven in the paper notation after the index shift.",
+      "clause": "real-orthogonal-matrix-domain",
+      "conclusion": "Every matrix admitted by the Lean condition is in the orthogonal group used by the source definition, and every matrix in that group is admissible.",
+      "definitions": "The two copies of Fin 7 index seven rows and seven columns. The coefficient type is real, as in the paper.",
+      "dependencies": "The correspondence uses the real matrix and transpose operations and the identity matrix from Mathlib. For square matrices, the stated equation expresses orthogonality.",
+      "hypotheses": "The matrix in the set comprehension is required to satisfy the square-matrix orthogonality equation against its transpose.",
+      "nonvacuity": "The real identity matrix is an admissible matrix of order seven, so the matrix domain is inhabited.",
+      "quantifiers": "The source defines the family for positive integers. The conjecture under review fixes the order to seven and ranges over the full real orthogonal group at that order.",
+      "scope_and_credit": "Steininger and Yurkevich give the family definition in Section Three on page seven. Their order seven assertion supplies the specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries and ties for the maximum are allowed. The finite and nonempty index product guarantees that at least one maximizing pair exists.",
+      "clause": "orthogonality-and-all-entry-indices",
+      "conclusion": "All forty-nine magnitudes are at most the recorded value, and one magnitude equals it. These two conditions characterize the entry maximum.",
+      "definitions": "Multiplication by the transpose gives the identity. Absolute value applies to each scalar entry returned by the matrix at the chosen pair.",
+      "dependencies": "For square real matrices the row orthogonality condition also gives column orthogonality. Finiteness supplies an attaining entry in each matrix.",
+      "hypotheses": "Orthogonality is the sole constraint on the matrix, allowing either sign of its determinant. Both entry indices come from the full seven-element index set.",
+      "nonvacuity": "The identity and the diagonal matrix with one negative unit and six positive units exhibit the two determinant signs in the admissible domain.",
+      "quantifiers": "The entry bound ranges over every pair of row and column indices. A separate existential pair records an entry attaining the bound.",
+      "scope_and_credit": "This clause expands the orthogonal-group and entry-maximum notation in the authors’ definition and the manuscript assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "More than one matrix may attain the same minimum, and more than one entry may attain a matrix maximum. The statement requires existence in each relevant case.",
+      "clause": "least-of-the-entry-maxima",
+      "conclusion": "Leastness requires membership of the candidate and a lower bound against every feasible maximum. This expresses the paper’s outer minimum.",
+      "definitions": "A real number belongs to the set precisely when an orthogonal matrix has all entry magnitudes bounded by it and an entry of that magnitude.",
+      "dependencies": "Finite entrywise maximization identifies the feasible set. The least-element relation expresses attainment and the lower bound directly over real numbers.",
+      "hypotheses": "Membership uses orthogonality, weak bounds for all entries, and equality at an entry. The matrix size stays fixed at seven.",
+      "nonvacuity": "The identity gives a feasible maximum of one. The real orthogonal group is compact and the finite maximum of the continuous entry magnitudes is continuous.",
+      "quantifiers": "The set ranges over the maximum magnitude of each admissible matrix. Leastness compares the proposed value with every member of that set.",
+      "scope_and_credit": "The minimum of entry maxima is defined in the final discussion item of Section Three on page seven by Steininger and Yurkevich.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposed value must be attained exactly. Equality at the lower bound is allowed, with no uniqueness condition on the attaining matrix.",
+      "clause": "conjectured-order-seven-value",
+      "conclusion": "The Lean target asserts the positive equality in the question through an attained minimum, with the candidate no greater than any matrix maximum.",
+      "definitions": "The candidate is the sum of one seventh and three times the positive square root of two divided by fourteen, as a real expression.",
+      "dependencies": "The candidate uses real division, multiplication, addition and the real square root from Mathlib. Leastness includes both required directions.",
+      "hypotheses": "The only constraints on admissible matrices are real entries, square shape of order seven, and orthogonality.",
+      "nonvacuity": "Attainment at the displayed candidate is an obligation of the conjecture. Inhabitedness of the orthogonal group alone supplies no such witness.",
+      "quantifiers": "The equality has the fixed order seven. Its lower bound ranges over all admissible matrices, and its attaining matrix is existentially quantified.",
+      "scope_and_credit": "The opening sentence on page eight separately gives values for orders six and seven. This target registers the order seven conjecture of both paper authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf560713716d050adcc7c344c6e630c690ba35673c1aab36af6d1ab395b9c2f3",
+  "repository": "lean4human/L4H-20261212-001030-BC9E-MinimumLargestEntryOfOrderSevenOrthogonalMatrices",
+  "reviewer_operation": "site-review-dIHVXCCBMQtcM03eY6Kc_3r4UGBTuJpHZgOZ4vxW4R0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the paper’s definition on page seven and the order seven equality in the first sentence on page eight. The Lean proposition covers the orthogonal domain, both entry quantifiers defining the maximum, and both obligations of the outer minimum. The same sentence states a separate order six conjecture with its own matrix domain and candidate value.",
+  "source_digest": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f",
+  "target_id": "proposition"
+}

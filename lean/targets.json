@@ -24,6 +24,30 @@
           "value": "确定这个最小值，就得到七阶实正交矩阵最大元素绝对值的可达下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The entry comparisons are weak at the conjectured minimum. Zero entries and ties are allowed. The row and column index shifts do not omit any entries.",
+        "correspondence": {
+          "conclusion": "The minimum is one seventh plus three times the square root of two divided by fourteen. The least-element conclusion requires a universal lower bound and an attaining matrix.",
+          "correspondence": "For a fixed matrix the finite nonempty entry set has a maximum, so the upper bound and equality at some entry identify that maximum. The least-element predicate gives the exact minimum over the feasible maxima.",
+          "definitions": "The feasible real numbers are the largest absolute entries of real orthogonal matrices of order seven, using a weak bound on all entries and equality at one entry.",
+          "hypotheses": "The source quantifies over the whole real orthogonal group of order seven. The Lean matrix shape and transpose equation impose exactly that domain.",
+          "reviewer": "site-review-dIHVXCCBMQtcM03eY6Kc_3r4UGBTuJpHZgOZ4vxW4R0",
+          "scope": "The two authors separately propose the order seven equality in a sentence that also states an order six equality. The target covers the entire order seven assertion.",
+          "source_statement": "Section Three defines the minimum of the largest absolute entry on page seven. The first sentence on page eight independently proposes its exact value at order seven."
+        },
+        "dependencies": "The target uses Mathlib matrix multiplication, transpose, absolute value, real square root and the least-element predicate. The source meaning follows from finite maxima and the compactness of the orthogonal group.",
+        "domains": "The entries and extrema are real. Fin 7 ranges over seven values for each index. The square matrix equation allows determinant signs of either kind.",
+        "evidence": {
+          "audit_sha256": "7f17a45c5adf8821eaca925f93a085fd49f1db24fb7e0581bca0011ebed276f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf560713716d050adcc7c344c6e630c690ba35673c1aab36af6d1ab395b9c2f3"
+        },
+        "nonvacuity": "The identity is among the matrices considered. Each has a largest entry magnitude, and compactness of the real orthogonal group with continuity of the finite entry maximum ensures the paper’s minimum is attained.",
+        "preparer": "site-publication-d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
+        "reviewer": "site-review-dIHVXCCBMQtcM03eY6Kc_3r4UGBTuJpHZgOZ4vxW4R0",
+        "source_sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f",
+        "target_digest": "ac191c0593613c80e3d0821a4fa34188ff07f6acd826ad60173be64860969830"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "d57b5f27bc28aee747445d07dcea0f4d8dfb596c",
         "sha256": "4f4730d7f941f52624df7ba3d692249ade4a2ee620e47b231a3ad7a84da39c1f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac191c0593613c80e3d0821a4fa34188ff07f6acd826ad60173be64860969830"
     }
   }
